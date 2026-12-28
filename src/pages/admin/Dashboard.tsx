@@ -17,6 +17,7 @@ import { getProducts, initializeProducts } from "@/lib/productData";
 import { supabase } from "@/integrations/supabase/client";
 import { buildStoreUrl } from "@/lib/domainUtils";
 import { InstagramPromoTermsModal } from "@/components/InstagramPromoTermsModal";
+import { TutorialVideo, YouTubeIcon } from "@/components/admin/TutorialVideo";
 
 const SETTINGS_ID = '00000000-0000-0000-0000-000000000000';
 
@@ -389,6 +390,21 @@ const AdminDashboard = () => {
                 Generate QR
               </Button>
             </div>
+          </CardContent>
+        </Card>
+
+        {/* Tutorial Videos */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-lg flex items-center gap-2">
+              <YouTubeIcon className="w-6 h-6" />
+              Video Tutorials
+            </CardTitle>
+            <p className="text-sm text-muted-foreground">Learn how to manage your store</p>
+          </CardHeader>
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <TutorialVideo video="product" />
+            <TutorialVideo video="order" />
           </CardContent>
         </Card>
 

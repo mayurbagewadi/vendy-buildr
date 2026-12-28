@@ -14,6 +14,7 @@ import { toast } from "@/hooks/use-toast";
 import * as XLSX from 'xlsx';
 import { OrderDetailModal } from "@/components/admin/OrderDetailModal";
 import { EditOrderModal } from "@/components/admin/EditOrderModal";
+import { WatchTutorialButton } from "@/components/admin/TutorialVideo";
 import { shiprocketLogin, shiprocketCreateOrder, convertToShiprocketOrder, shiprocketGetPickupLocations } from "@/lib/shiprocket";
 import { getShippingIntegrations } from "@/lib/shippingIntegrations";
 import { bulkRefreshDelhiveryTracking, cancelDelhiveryShipment, createDelhiveryShipment, refreshDelhiveryTracking } from "@/lib/shippingShipments";
@@ -737,6 +738,7 @@ const Orders = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
+            <WatchTutorialButton video="order" size="sm" />
             <Button
               onClick={() => {
                 const prev = getPreviousMonthYear();
@@ -924,6 +926,7 @@ const Orders = () => {
             <div className="text-center py-12">
               <Package className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
               <p className="text-muted-foreground">No orders found</p>
+              {orders.length === 0 && <WatchTutorialButton video="order" className="mt-4" />}
             </div>
           ) : (
             <>

@@ -31,6 +31,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useSubscriptionLimits } from "@/hooks/useSubscriptionLimits";
 import { migrateProductSlugs } from "@/lib/migrateProductSlugs";
 import { ProductsImportExport } from "@/components/admin/ProductsImportExport";
+import { WatchTutorialButton } from "@/components/admin/TutorialVideo";
 
 type Product = SharedProduct & {
   variantCount?: number;
@@ -237,6 +238,7 @@ const Products = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <WatchTutorialButton video="product" size="sm" />
             <ProductsImportExport onImportComplete={loadInitial} />
             <Button onClick={() => navigate("/admin/products/add")} className="touch-target flex-1 sm:flex-initial">
               <Plus className="w-4 h-4 mr-2" />
@@ -386,10 +388,13 @@ const Products = () => {
                   }
                 </p>
                 {stats.total === 0 && (
-                  <Button onClick={() => navigate("/admin/products/add")}>
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add Your First Product
-                  </Button>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <Button onClick={() => navigate("/admin/products/add")}>
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add Your First Product
+                    </Button>
+                    <WatchTutorialButton video="product" />
+                  </div>
                 )}
               </div>
             ) : (

@@ -17,6 +17,7 @@ import { addProduct, getProducts, type Product as SharedProduct, type Variant as
 import { generateProductId } from "@/lib/idGenerator";
 import { supabase } from "@/integrations/supabase/client";
 import { CategorySelector } from "@/components/admin/CategorySelector";
+import { WatchTutorialButton } from "@/components/admin/TutorialVideo";
 import { useSubscriptionLimits } from "@/hooks/useSubscriptionLimits";
 import { getRandomDefaultImages } from "@/lib/defaultImages";
 import { compressImage, normalizeImageFormat, ALLOWED_IMAGE_TYPES } from "@/lib/imageCompression";
@@ -793,11 +794,14 @@ category: "",
   return (
     <div className="space-y-4 lg:space-y-6">
         {/* Header */}
-        <div>
-          <h1 className="text-2xl lg:text-3xl font-bold text-foreground">Add New Product</h1>
-          <p className="text-sm lg:text-base text-muted-foreground mt-1">
-            Create a new product listing for your store
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-2xl lg:text-3xl font-bold text-foreground">Add New Product</h1>
+            <p className="text-sm lg:text-base text-muted-foreground mt-1">
+              Create a new product listing for your store
+            </p>
+          </div>
+          <WatchTutorialButton video="product" className="self-start sm:self-auto" />
         </div>
 
         {/* Subscription Limit Warning */}
